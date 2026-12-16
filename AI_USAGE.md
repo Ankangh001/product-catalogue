@@ -20,4 +20,15 @@ The first mobile layout wrapped the final category onto a separate line. The nav
 
 ## Time record
 
-The development session was interrupted between tasks. A reliable breakdown for planning, building, testing and human review was not recorded. The candidate should supply their actual time before submission.
+My rough estimate for hands-on involvement is five minutes. Codex performed the implementation and ran the checks. I did not time each activity separately.
+
+The following reconstruction uses local file creation times and Git history on December 16 (IST). It shows elapsed windows, including waiting and breaks. Testing overlapped development.
+
+| Phase | Observed window | Evidence |
+| --- | --- | --- |
+| Setup and planning | 10:44–10:52 (8 min) | Laravel baseline, scope instructions and first npm lockfile |
+| Building and iterative checks | 10:52–11:58 (66 min) | React views, provider integration, enquiry flow and browser test creation |
+| Integration testing and fixes | 11:58–12:03 (5 min) | Playwright, Docker checks and startup fix |
+| Final documentation and cleanup | 12:03–12:04 (1 min) | Reviewer notes and file normalization |
+
+The original commit window spans about 80 minutes. A separate December 17 pass updated the theme, checked desktop and mobile layouts and reran the build, PHP and browser tests. Human review time was not tracked separately.

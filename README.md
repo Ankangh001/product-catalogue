@@ -47,4 +47,4 @@ docker compose exec -T -e APP_ENV=testing -e CACHE_STORE=array -e SESSION_DRIVER
 
 The browser test uses the live Fake Store catalogue and local Mailpit. With Node 22 and Chrome installed on the host, run `npm ci` then `npm run test:e2e`. CI installs Chromium instead. Run `npm run build` to type-check and bundle.
 
-[Enquiry screenshot](docs/enquiry.png) · [Decisions](DECISIONS.md) · [AI usage](AI_USAGE.md)
+[Mobile homepage](docs/mobile.png) · [Enquiry screenshot](docs/enquiry.png) · [Decisions](DECISIONS.md) · [AI usage and time breakdown](AI_USAGE.md)

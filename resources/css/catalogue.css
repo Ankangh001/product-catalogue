@@ -3,8 +3,8 @@
 }
 body {
     margin: 0;
-    background: #fffefa;
-    color: #23392e;
+    background: #ffffff;
+    color: #101933;
     font:
         15px "Manrope Variable",
         sans-serif;
@@ -60,10 +60,10 @@ header {
     height: 32px;
     background: repeating-linear-gradient(
         135deg,
-        #254c38 0 7px,
+        #2454f5 0 7px,
         transparent 7px 10px
     );
-    border-radius: 60% 0 60% 0;
+    border-radius: 8px;
 }
 nav {
     gap: clamp(18px, 3vw, 46px);
@@ -76,10 +76,10 @@ nav a {
 }
 nav a:hover,
 nav [aria-current] {
-    border-color: #b9572e;
+    border-color: #2454f5;
 }
 header form {
-    border: 1px solid #dbdfd9;
+    border: 1px solid #d7deec;
     border-radius: 40px;
     padding: 0 6px 0 16px;
     width: min(22vw, 260px);
@@ -96,13 +96,15 @@ header button {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background: #e7ecdf;
+    background: #101936;
+    color: white;
     border-radius: 24px;
     display: flex;
     align-items: center;
     min-height: clamp(360px, 31vw, 430px);
 }
 .intro {
+    max-width: 54%;
     padding: 45px 0 45px 6%;
     z-index: 1;
 }
@@ -121,36 +123,37 @@ small {
     content: "";
     width: 32px;
     height: 2px;
-    background: #bc572c;
+    background: #719cff;
 }
 h1,
 h2 {
     font:
-        normal clamp(54px, 5.9vw, 90px)/1.04 Georgia,
-        serif;
+        800 clamp(50px, 5.3vw, 84px)/1.05 "Manrope Variable",
+        sans-serif;
     letter-spacing: -0.055em;
     margin: 22px 0 14px;
 }
 em {
-    color: #486448;
+    color: #91b4ff;
+    font-style: normal;
 }
 p {
     line-height: 1.65;
     margin: 0 0 28px;
-    color: #4e5b51;
+    color: #475570;
     font-size: 16px;
 }
 .primary {
-    background: #244633;
+    background: #214eea;
     color: white;
-    border-radius: 30px;
+    border-radius: 12px;
     padding: 15px 24px;
     gap: 20px;
     font-size: 14px;
     font-weight: 650;
 }
 .primary:hover {
-    background: #366147;
+    background: #1438b6;
 }
 .display {
     position: absolute;
@@ -164,7 +167,7 @@ p {
     position: absolute;
     width: 85%;
     aspect-ratio: 1;
-    background: #d3dfc9;
+    background: #e5ecff;
     border-radius: 50% 50% 0 0;
     top: 9%;
     z-index: -1;
@@ -192,6 +195,7 @@ p {
     text-align: center;
 }
 .slides button {
+    color: #101936;
     width: 34px;
     height: 34px;
     background: #ffffffb0;
@@ -219,7 +223,7 @@ h2 {
 }
 .tile {
     border-radius: 16px;
-    background: #f3f1eb;
+    background: #f3f5fa;
     position: relative;
     aspect-ratio: 1.06;
     padding: 0;
@@ -227,10 +231,10 @@ h2 {
     place-items: center;
 }
 .grid a:nth-child(even) .tile {
-    background: #eef1eb;
+    background: #eff3fb;
 }
 .grid a:nth-child(3n) .tile {
-    background: #f5eee6;
+    background: #f4f3fa;
 }
 .grid .art {
     transition: transform 0.25s;
@@ -242,7 +246,7 @@ h2 {
     gap: 5px;
     font-size: 13px;
     font-weight: 750;
-    background: #fffefa;
+    background: #ffffff;
     padding: 4px 9px;
     border-radius: 18px;
     display: inline-flex;
@@ -261,7 +265,7 @@ h3 {
     letter-spacing: -0.03em;
 }
 .price {
-    color: #59675e;
+    color: #48546c;
 }
 .back {
     margin: 16px 0;
@@ -294,7 +298,7 @@ label {
 }
 .enquiry input,
 textarea {
-    border: 1px solid #c8cdc7;
+    border: 1px solid #ccd4e3;
     padding: 10px;
     border-radius: 8px;
 }
@@ -310,8 +314,10 @@ button:disabled {
     mix-blend-mode: multiply;
 }
 .display .art {
-    height: 78%;
-    width: 76%;
+    height: 69%;
+    width: auto;
+    max-width: 64%;
+    aspect-ratio: 1;
     margin-top: 4%;
     mix-blend-mode: multiply;
 }
@@ -431,7 +437,7 @@ article p {
 header {
     position: sticky;
     top: 0;
-    background: #fffefa;
+    background: #ffffff;
     z-index: 3;
 }
 header form {
@@ -448,7 +454,7 @@ header button {
     width: min(390px, 89vw);
     border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 12px 45px #172f2724;
+    box-shadow: 0 12px 45px #10193624;
     background: white;
 }
 .suggestions a,
@@ -457,28 +463,37 @@ header button {
     justify-content: space-between;
     padding: 16px;
     margin: 0;
-    border-bottom: 1px solid #eceee8;
+    border-bottom: 1px solid #e8edf6;
 }
 .suggestions a:hover,
 mark {
-    background: #eef1e7;
+    background: #dae6ff;
 }
 .hero {
     transition: background 0.45s;
 }
 .hero[data-category="Jewelry"] {
-    background: #f6e7de;
+    background: #251945;
 }
 .hero[data-category="Electronics"] {
-    background: #e0eaf1;
+    background: #08254a;
 }
 .hero[data-category="Women's Clothing"] {
-    background: #f4e9d3;
+    background: #241e50;
 }
 .hero .display:before {
-    background: #52624419;
+    background: radial-gradient(circle at 40% 35%, #ffffff, #e0eaff 75%);
+    width: auto;
+    height: 87%;
+    top: 8%;
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 14px #86a8ff19,
+        0 0 0 32px #86a8ff0e,
+        0 0 110px #446cff66;
 }
 .hero .intro p {
+    color: #e1eaff;
     font-weight: 700;
 }
 .art:not(.loaded) {
@@ -514,11 +529,11 @@ mark {
     padding: 18px;
     gap: 12px;
     border-radius: 18px;
-    background: #f2f1e9;
+    background: #f2f5fd;
     font-weight: 700;
 }
 .collections a:hover {
-    background: #e4eada;
+    background: #e1e9ff;
 }
 .collections img,
 .summary img {
@@ -540,7 +555,7 @@ dialog {
     border: none;
     color: inherit;
     padding: clamp(20px, 4vw, 40px);
-    background: #fffefa;
+    background: #ffffff;
 }
 dialog[open] {
     animation: slide 0.25s ease-out;
@@ -551,7 +566,7 @@ dialog[open] {
     }
 }
 dialog::backdrop {
-    background: #142c2566;
+    background: #10193688;
     backdrop-filter: blur(3px);
 }
 body:has(dialog[open]) {
@@ -612,5 +627,54 @@ body:has(dialog[open]) {
     * {
         animation: none !important;
         transition: none !important;
+    }
+}
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: linear-gradient(
+        116deg,
+        transparent 54%,
+        #4a74ff18 54%,
+        transparent 85%
+    );
+}
+.hero small {
+    color: #c8d9ff;
+}
+.hero .primary {
+    background: #315aff;
+}
+.hero .primary:hover {
+    background: #2047dc;
+}
+@media (max-width: 700px) {
+    .hero h1 {
+        font-size: clamp(30px, 9.5vw, 52px);
+    }
+    .hero .display:before {
+        height: 78%;
+        top: 12%;
+    }
+    .hero .display .art {
+        height: 62%;
+        margin-top: 0;
+    }
+    .hero .display {
+        margin-top: 12px;
+    }
+}
+nav a {
+    gap: 0;
+}
+@media (max-width: 700px) {
+    nav .suffix {
+        display: none;
+    }
+    nav {
+        justify-content: space-between;
+        gap: 8px;
     }
 }

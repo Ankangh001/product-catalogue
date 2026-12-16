@@ -112,7 +112,14 @@ function Header() {
                         href={"?category=" + encodeURIComponent(c)}
                         aria-current={category === c ? "page" : undefined}
                     >
-                        {c}
+                        {c.endsWith("'s Clothing") ? (
+                            <>
+                                {c.split("'")[0]}
+                                <span className="suffix">'s Clothing</span>
+                            </>
+                        ) : (
+                            c
+                        )}
                     </a>
                 ))}
             </nav>
