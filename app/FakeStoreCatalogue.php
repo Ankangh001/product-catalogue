@@ -4,61 +4,60 @@ namespace App;
 
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\RequestException;
+use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use UnexpectedValueException;
 
-class FakeStoreCatalogue
+class FakeStoreCatalogue implements ProductProvider
 {
     private const BASE = 'https://fakestoreapi.com';
 
     public function products(): array
     {
-        return Cache::remember('fake-store.products.v1', 600, function () {
-            $rows = $this->fetch('/products')->json();
-            if (! is_array($rows) || ! array_is_list($rows) || ! $rows) {
-                throw new UnexpectedValueException('Invalid product list');
-            }
+        try {
+            return Cache::remember('fake-store.products.v1', 600, function () {
+                $products = $this->loadProducts();
+                Cache::put('fake-store.last-good', $products, 86400);
 
-            $products = [];
-            foreach ($rows as $row) {
-                if (! is_int($row['id'] ?? null) || ! is_string($row['title'] ?? null)
-                    || ! is_string($row['category'] ?? null) || ! is_string($row['description'] ?? null)
-                    || ! is_numeric($row['price'] ?? null) || ! is_numeric($row['rating']['rate'] ?? null)
-                    || ! is_string($row['image'] ?? null)) {
-                    continue;
-                }
-
-                $id = $row['id'];
-                $products[$id] = [
-                    'id' => $id,
-                    'name' => trim($row['title']),
-                    'description' => trim($row['description']),
-                    'category' => $row['category'] === 'jewelery' ? 'Jewelry' : ucwords($row['category']),
-                    'price' => (float) $row['price'],
-                    'rating' => (float) $row['rating']['rate'],
-                    'image' => $row['image'],
-                ];
-            }
-
-            if (! $products) {
-                throw new UnexpectedValueException('No usable products');
-            }
-
-            return $products;
-        });
+                return $products;
+            });
+        } catch (UnexpectedValueException $error) {
+            return Cache::get('fake-store.last-good') ?? throw $error;
+        }
     }
 
-    public function listing(): array
+    private function loadProducts(): array
     {
-        $products = $this->products();
-        $picks = array_flip(config('catalogue.featured'));
-        foreach ($products as $id => $product) {
-            $products[$id]['image'] = "/products/{$id}/image";
+        $rows = $this->fetch('/products')->json();
+        if (! is_array($rows) || ! array_is_list($rows) || ! $rows) {
+            throw new UnexpectedValueException('Invalid product list');
         }
 
-        usort($products, fn ($a, $b) => (($picks[$a['id']] ?? PHP_INT_MAX) <=> ($picks[$b['id']] ?? PHP_INT_MAX))
-            ?: ($b['rating'] <=> $a['rating']) ?: ($a['id'] <=> $b['id']));
+        $products = [];
+        foreach ($rows as $row) {
+            if (! is_int($row['id'] ?? null) || ! is_string($row['title'] ?? null)
+                || ! is_string($row['category'] ?? null) || ! is_string($row['description'] ?? null)
+                || ! is_numeric($row['price'] ?? null) || ! is_numeric($row['rating']['rate'] ?? null)
+                || ! is_string($row['image'] ?? null)) {
+                continue;
+            }
+
+            $id = $row['id'];
+            $products[$id] = [
+                'id' => $id,
+                'name' => trim($row['title']),
+                'description' => trim($row['description']),
+                'category' => $row['category'] === 'jewelery' ? 'Jewelry' : ucwords($row['category']),
+                'price' => (float) $row['price'],
+                'rating' => (float) $row['rating']['rate'],
+                'image' => $row['image'],
+            ];
+        }
+
+        if (! $products) {
+            throw new UnexpectedValueException('No usable products');
+        }
 
         return $products;
     }
@@ -77,7 +76,7 @@ class FakeStoreCatalogue
         });
     }
 
-    private function fetch(string $path): \Illuminate\Http\Client\Response
+    private function fetch(string $path): Response
     {
         try {
             return Http::connectTimeout(3)->timeout(8)->withoutRedirecting()

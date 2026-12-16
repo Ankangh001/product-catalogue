@@ -1,11 +1,18 @@
 <?php
 
-use App\FakeStoreCatalogue;
+use App\Http\Controllers\EnquiryController;
+use App\Http\Resources\ProductResource;
+use App\ProductProvider;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function (FakeStoreCatalogue $catalogue) {
+Route::get('/', function (ProductProvider $catalogue) {
     try {
-        return view('catalogue', ['products' => $catalogue->listing()]);
+        $products = $catalogue->products();
+        $picks = array_flip(config('catalogue.featured'));
+        usort($products, fn ($a, $b) => (($picks[$a['id']] ?? PHP_INT_MAX) <=> ($picks[$b['id']] ?? PHP_INT_MAX))
+            ?: ($b['rating'] <=> $a['rating']) ?: ($a['id'] <=> $b['id']));
+
+        return view('catalogue', ['products' => ProductResource::collection($products)->resolve()]);
     } catch (UnexpectedValueException $error) {
         report($error);
 
@@ -13,7 +20,7 @@ Route::get('/', function (FakeStoreCatalogue $catalogue) {
     }
 });
 
-Route::get('/products/{id}/image', function (FakeStoreCatalogue $catalogue, int $id) {
+Route::get('/products/{id}/image', function (ProductProvider $catalogue, int $id) {
     try {
         [$type, $body] = $catalogue->image($id);
     } catch (UnexpectedValueException $error) {
@@ -26,3 +33,5 @@ Route::get('/products/{id}/image', function (FakeStoreCatalogue $catalogue, int 
         'X-Content-Type-Options' => 'nosniff',
     ]);
 })->whereNumber('id');
+
+Route::post('/enquiries', EnquiryController::class)->middleware('throttle:5,1');
