@@ -13,7 +13,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: docker compose up --build -d
-      - run: docker compose exec -T -e APP_ENV=testing -e CACHE_STORE=array -e SESSION_DRIVER=array -e MAIL_MAILER=array -e APP_KEY=base64:$(openssl rand -base64 32) app php artisan test
+      - run: docker compose exec -T -e APP_ENV=testing -e CACHE_STORE=array -e SESSION_DRIVER=array -e MAIL_MAILER=array -e APP_KEY=base64:$(openssl rand -base64 32) -e LOG_CHANNEL=null app php artisan test --do-not-cache-result
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
       - if: always()

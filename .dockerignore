@@ -15,4 +15,4 @@ docs
 test-results
 playwright-report
 storage/logs
-
+.phpunit.result.cache

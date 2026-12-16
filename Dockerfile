@@ -15,6 +15,6 @@ RUN composer install --no-interaction --prefer-dist --no-scripts --no-autoloader
 COPY . .
 COPY --from=assets /app/public/build public/build
 RUN composer dump-autoload --optimize
-RUN mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views && chown -R www-data:www-data storage bootstrap/cache
+RUN touch .env && mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views && chown -R www-data:www-data storage bootstrap/cache
 USER www-data
 CMD ["sh", "-c", "export APP_KEY=base64:$(php -r 'echo base64_encode(random_bytes(32));'); exec php artisan serve --host=0.0.0.0 --port=8000"]
