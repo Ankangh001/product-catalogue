@@ -77,4 +77,3 @@ Applies to the entire repository. Read this before each task.
   the invitation email. The PDF alone gives no exact deadline.
 - Review against all five scoring areas before submission — solution design,
   decisions and assumptions, implementation quality, testing and AI practice.
-
