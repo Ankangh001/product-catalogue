@@ -1,59 +1,50 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Forma
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Browse a guest catalogue, compare products and send sales a question about a specific item.
 
-## About Laravel
+![Forma home page with five featured products](docs/catalogue.png)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Run locally
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+From the feature branch with Docker Compose v2 running, use one command.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+```sh
+docker compose up --build -d
+```
 
-## Learning Laravel
+Open [Forma](http://127.0.0.1:8000) and [the Mailpit inbox](http://127.0.0.1:8025).
+Ports 8000, 8025 and 1025 must be available. Internet access is needed for the build and Fake Store.
+No account, API key, database migration or local .env file is needed for Compose.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+1. Check the five featured items. Open Electronics to compare the leading item with the remaining products.
+2. Press / and search for Fjallraven. Open the backpack.
+3. Choose Enquire, enter a test name and guest@example.test, then send.
+4. Look for Thank you and confirm the product, contact details and message in Mailpit. All demo mail stays local.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Rebuild after changing source. Run `docker compose down` to stop and remove the demo containers and their temporary data.
 
-## Laravel Sponsors
+## Design
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+React with TypeScript keeps the search, carousel and form states explicit. Laravel handles HTTP, validation, caching and mail in one application. Vite builds the browser assets. One origin keeps CSRF and session handling straightforward.
 
-### Premium Partners
+```mermaid
+flowchart LR
+    React -->|page and images| Laravel
+    Laravel --> ProductProvider --> FakeStore
+    React -->|POST /enquiries| Laravel
+    Laravel --> ProductEnquiry --> Mailpit
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Change the five IDs in config/catalogue.php to curate the home page. Set SALES_EMAIL in the app service environment to change the recipient. The default is sales@forma.test. Compose uses an ephemeral application key so browser sessions expire after restart. This setup is for local review.
 
-## Contributing
+## Verification
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+The PHP suite uses simulated upstream responses. Run it inside the app container with an isolated cache and a disposable test key.
 
-## Code of Conduct
+```sh
+docker compose exec -T -e APP_ENV=testing -e CACHE_STORE=array -e SESSION_DRIVER=array -e MAIL_MAILER=array -e LOG_CHANNEL=null -e APP_KEY=01234567890123456789012345678901 app php artisan test --do-not-cache-result
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+The browser test uses the live Fake Store catalogue and local Mailpit. With Node 22 and Chrome installed on the host, run `npm ci` then `npm run test:e2e`. CI installs Chromium instead. Run `npm run build` to type-check and bundle.
 
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+[Enquiry screenshot](docs/enquiry.png) · [Decisions](DECISIONS.md) · [AI usage](AI_USAGE.md)
